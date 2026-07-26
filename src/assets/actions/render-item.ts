@@ -1,0 +1,21 @@
+let element = '';
+
+export const renderItem = (elementID: string, todos:any[] = []): void => {
+
+	todos.forEach(todo => {
+		const { done, id, title } = todo;
+	
+		element += `
+		<li class="${done}" data-id="${id}" >
+			<div class="view" >
+				<input class="toggle" type = "checkbox" checked >
+				<label>${title}</label>
+				<button class="destroy" ></button>
+			</div>
+			<input class="edit" value = "Editar tarea" >
+		</li>
+		`
+	})
+	document.querySelector(elementID).innerHTML = element;
+	element = '';
+}
