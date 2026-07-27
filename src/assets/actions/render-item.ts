@@ -1,3 +1,5 @@
+import { saveStateLocalStorage } from "../store/todo.store";
+
 let element = '';
 
 export const renderItem = (elementID: string, todos:any[] = []): void => {
@@ -6,9 +8,9 @@ export const renderItem = (elementID: string, todos:any[] = []): void => {
 		const { done, id, title } = todo;
 	
 		element += `
-		<li class="${done}" data-id="${id}" >
+		<li class="${done && 'completed'}" data-id="${id}" >
 			<div class="view" >
-				<input class="toggle" type = "checkbox" checked >
+				<input class="toggle" type = "checkbox" ${done && 'checked'} >
 				<label>${title}</label>
 				<button class="destroy" ></button>
 			</div>

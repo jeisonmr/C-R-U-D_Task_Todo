@@ -5,7 +5,7 @@ export class Todo {
     title: string;
     done: boolean;
 
-    constructor(title:string, done:boolean = true){
+    constructor(title:string, done:boolean = false){
         this.id = uuidv4();
         this.title = title;
         this.done = done;
